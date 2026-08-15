@@ -150,3 +150,11 @@ private emails, or sensitive application notes.
 - **Rebuilt:** `node scripts/build-instructions.mjs --promote` → `AGENTS.md` + `CLAUDE.md` regenerated; `CLAUDE.md` now imports `@SNICKERDOODLE.md`.
 - **Untouched:** `data/` CSVs (real company names containing "mycroft") and prior RUN_LOG history (append-only).
 - **Result:** conformance + doctor green; no stale `MYCROFT.md` outside data/history.
+
+## 2026-08-15 - Evidence-First Output Linter v0.1 integration
+
+- **Recipe:** output-linter v0.1
+- **Inputs:** `scripts/output-linter.mjs`; `scripts/output-linter.test.mjs`; `scripts/output-linter.fixtures/`; `recipes/output-linter.md`; `recipes/output-linter.card.md`
+- **Outputs:** Output Linter implementation, 12 stored test cases, AI recipe, human card
+- **Result:** `node scripts/output-linter.test.mjs` passed all 12 v0.1 test cases; a deliberate break removing the provenance marker triggered E001 with exit code 1; restoring the fixture returned the suite to PASS. `npm run verify` passed conformance and manifest checks. `npm run doctor` reported a runnable environment, no tracked private/PII paths, and 44/44 recipe files with lifecycle frontmatter.
+- **Open issues:** Manifest check retains four pre-existing warnings for `output/`, `reports/generated/`, `archive/`, and `private/`. These were present in the repository baseline and were not changed by this contribution. E002 (unlabeled model judgment) and W002 (missing evidence boundary) remain explicitly descoped to v0.2.
